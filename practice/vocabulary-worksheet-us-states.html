@@ -4,7 +4,7 @@
   <link rel="icon" href="/favicon.png" type="image/png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Interactive ESL worksheet: Vocabulary — U.S. States &amp; Abbreviations. 15 fill-in-the-blank questions: write the full name of each U.S. state from its two-letter abbreviation, with instant feedback. Free English practice, printable with answer key.">
+<meta name="description" content="Interactive ESL worksheet: Vocabulary — U.S. States &amp; Abbreviations. 50 fill-in-the-blank questions: write the full name of each U.S. state from its two-letter abbreviation, with instant feedback. Free English practice, printable with answer key.">
   <title>Vocabulary — U.S. States &amp; Abbreviations · ESLnote Practice</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet" />
   <style>
@@ -178,10 +178,10 @@
 
   <div class="word-bank">
     <h3>📚 Word Bank — use each word once</h3>
-    <div class="chips"><span class="chip">Texas</span><span class="chip">Maine</span><span class="chip">New Jersey</span><span class="chip">Arizona</span><span class="chip">Washington</span><span class="chip">Florida</span><span class="chip">Ohio</span><span class="chip">California</span><span class="chip">Nevada</span><span class="chip">Georgia</span><span class="chip">Hawaii</span><span class="chip">Virginia</span><span class="chip">New York</span><span class="chip">Colorado</span><span class="chip">Illinois</span></div>
+    <div class="chips"><span class="chip">Missouri</span><span class="chip">Oklahoma</span><span class="chip">Iowa</span><span class="chip">New York</span><span class="chip">Hawaii</span><span class="chip">Wisconsin</span><span class="chip">Idaho</span><span class="chip">Kentucky</span><span class="chip">New Hampshire</span><span class="chip">New Jersey</span><span class="chip">Texas</span><span class="chip">Rhode Island</span><span class="chip">New Mexico</span><span class="chip">Florida</span><span class="chip">Alabama</span><span class="chip">Washington</span><span class="chip">Maryland</span><span class="chip">Illinois</span><span class="chip">Michigan</span><span class="chip">Utah</span><span class="chip">West Virginia</span><span class="chip">Minnesota</span><span class="chip">Wyoming</span><span class="chip">Delaware</span><span class="chip">South Carolina</span><span class="chip">Maine</span><span class="chip">North Dakota</span><span class="chip">Alaska</span><span class="chip">South Dakota</span><span class="chip">Louisiana</span><span class="chip">Oregon</span><span class="chip">Kansas</span><span class="chip">Vermont</span><span class="chip">Nebraska</span><span class="chip">Nevada</span><span class="chip">Colorado</span><span class="chip">Arizona</span><span class="chip">Indiana</span><span class="chip">North Carolina</span><span class="chip">Virginia</span><span class="chip">Pennsylvania</span><span class="chip">Mississippi</span><span class="chip">Connecticut</span><span class="chip">Ohio</span><span class="chip">California</span><span class="chip">Arkansas</span><span class="chip">Tennessee</span><span class="chip">Montana</span><span class="chip">Georgia</span><span class="chip">Massachusetts</span></div>
   </div>
 
-  <h2>Fill in the Blanks (15)</h2>
+  <h2>Fill in the Blanks (50)</h2>
   <ol id="questionsList">
     <!-- Items will be rendered by JS -->
   </ol>
@@ -213,38 +213,108 @@
 </div>
 
 <script>
-// 15 items. answers lists accepted forms.
+// 50 items. answers lists accepted forms.
 const items = [
-  { prompt: "TX is short for __________.",
-    answers: [["Texas"]] },
-  { prompt: "ME is short for __________.",
-    answers: [["Maine"]] },
+  { prompt: "MT is short for __________.",
+    answers: [["Montana"]] },
+  { prompt: "MS is short for __________.",
+    answers: [["Mississippi"]] },
+  { prompt: "MD is short for __________.",
+    answers: [["Maryland"]] },
+  { prompt: "ID is short for __________.",
+    answers: [["Idaho"]] },
   { prompt: "CA is short for __________.",
     answers: [["California"]] },
-  { prompt: "NV is short for __________.",
-    answers: [["Nevada"]] },
-  { prompt: "NJ is short for __________.",
-    answers: [["New Jersey"]] },
-  { prompt: "FL is short for __________.",
-    answers: [["Florida"]] },
-  { prompt: "WA is short for __________.",
-    answers: [["Washington"]] },
-  { prompt: "AZ is short for __________.",
-    answers: [["Arizona"]] },
-  { prompt: "NY is short for __________.",
-    answers: [["New York"]] },
-  { prompt: "CO is short for __________.",
-    answers: [["Colorado"]] },
-  { prompt: "IL is short for __________.",
-    answers: [["Illinois"]] },
-  { prompt: "GA is short for __________.",
-    answers: [["Georgia"]] },
-  { prompt: "HI is short for __________.",
-    answers: [["Hawaii"]] },
-  { prompt: "OH is short for __________.",
-    answers: [["Ohio"]] },
   { prompt: "VA is short for __________.",
     answers: [["Virginia"]] },
+  { prompt: "NE is short for __________.",
+    answers: [["Nebraska"]] },
+  { prompt: "GA is short for __________.",
+    answers: [["Georgia"]] },
+  { prompt: "NJ is short for __________.",
+    answers: [["New Jersey"]] },
+  { prompt: "KY is short for __________.",
+    answers: [["Kentucky"]] },
+  { prompt: "NY is short for __________.",
+    answers: [["New York"]] },
+  { prompt: "MI is short for __________.",
+    answers: [["Michigan"]] },
+  { prompt: "IL is short for __________.",
+    answers: [["Illinois"]] },
+  { prompt: "AR is short for __________.",
+    answers: [["Arkansas"]] },
+  { prompt: "SC is short for __________.",
+    answers: [["South Carolina"]] },
+  { prompt: "RI is short for __________.",
+    answers: [["Rhode Island"]] },
+  { prompt: "HI is short for __________.",
+    answers: [["Hawaii"]] },
+  { prompt: "MO is short for __________.",
+    answers: [["Missouri"]] },
+  { prompt: "OK is short for __________.",
+    answers: [["Oklahoma"]] },
+  { prompt: "AL is short for __________.",
+    answers: [["Alabama"]] },
+  { prompt: "UT is short for __________.",
+    answers: [["Utah"]] },
+  { prompt: "ME is short for __________.",
+    answers: [["Maine"]] },
+  { prompt: "ND is short for __________.",
+    answers: [["North Dakota"]] },
+  { prompt: "WI is short for __________.",
+    answers: [["Wisconsin"]] },
+  { prompt: "TN is short for __________.",
+    answers: [["Tennessee"]] },
+  { prompt: "NM is short for __________.",
+    answers: [["New Mexico"]] },
+  { prompt: "NH is short for __________.",
+    answers: [["New Hampshire"]] },
+  { prompt: "MA is short for __________.",
+    answers: [["Massachusetts"]] },
+  { prompt: "MN is short for __________.",
+    answers: [["Minnesota"]] },
+  { prompt: "TX is short for __________.",
+    answers: [["Texas"]] },
+  { prompt: "WA is short for __________.",
+    answers: [["Washington"]] },
+  { prompt: "OR is short for __________.",
+    answers: [["Oregon"]] },
+  { prompt: "NC is short for __________.",
+    answers: [["North Carolina"]] },
+  { prompt: "VT is short for __________.",
+    answers: [["Vermont"]] },
+  { prompt: "IN is short for __________.",
+    answers: [["Indiana"]] },
+  { prompt: "WY is short for __________.",
+    answers: [["Wyoming"]] },
+  { prompt: "WV is short for __________.",
+    answers: [["West Virginia"]] },
+  { prompt: "AZ is short for __________.",
+    answers: [["Arizona"]] },
+  { prompt: "NV is short for __________.",
+    answers: [["Nevada"]] },
+  { prompt: "PA is short for __________.",
+    answers: [["Pennsylvania"]] },
+  { prompt: "CO is short for __________.",
+    answers: [["Colorado"]] },
+  { prompt: "OH is short for __________.",
+    answers: [["Ohio"]] },
+  { prompt: "CT is short for __________.",
+    answers: [["Connecticut"]] },
+  { prompt: "FL is short for __________.",
+    answers: [["Florida"]] },
+  { prompt: "IA is short for __________.",
+    answers: [["Iowa"]] },
+  { prompt: "KS is short for __________.",
+    answers: [["Kansas"]] },
+  { prompt: "LA is short for __________.",
+    answers: [["Louisiana"]] },
+  { prompt: "AK is short for __________.",
+    answers: [["Alaska"]] },
+  { prompt: "DE is short for __________.",
+    answers: [["Delaware"]] },
+  { prompt: "SD is short for __________.",
+    answers: [["South Dakota"]] },
 ];
 
 const norm = s => (s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:—–-]/g, "").replace(/\s+/g, " ").trim();

@@ -204,7 +204,7 @@
 </div>
 
 <script>
-// 20 items, 1 blank each. answers lists accepted forms for the blank.
+// 30 items, 1 blank each. answers lists accepted forms for the blank.
 const items = [
   { prompt: "The streets in our town have many potholes. The city __________ (fix) them soon.",
     answers: [["should fix"]] },
@@ -246,6 +246,26 @@ const items = [
     answers: [["should donate"]] },
   { prompt: "The city council does not hear from young people. Young people __________ (speak) at council meetings.",
     answers: [["should speak"]] },
+  { prompt: "The library is important for our town. The city __________ (close) the library. (Use a negative.)",
+    answers: [["shouldn't close", "should not close"]] },
+  { prompt: "The park is for children and families. Teenagers __________ (make) noise there at night. (Use a negative.)",
+    answers: [["shouldn't make", "should not make"]] },
+  { prompt: "The river is dirty. Factories __________ (put) waste in the river. (Use a negative.)",
+    answers: [["shouldn't put", "should not put"]] },
+  { prompt: "The city __________ (fix) the potholes last year, but it did not.",
+    answers: [["should have fixed"]] },
+  { prompt: "The school __________ (hire) more teachers before September, but it did not.",
+    answers: [["should have hired"]] },
+  { prompt: "The council __________ (build) a bus stop near our street years ago, but it did not.",
+    answers: [["should have built"]] },
+  { prompt: "__________ the city build a new park near the school? (Ask a question.)",
+    answers: [["Should"]] },
+  { prompt: "__________ we speak at the city council meeting? (Ask a question.)",
+    answers: [["Should"]] },
+  { prompt: "Drivers __________ (must / should) stop at a red light. It is the law.",
+    answers: [["must"]] },
+  { prompt: "The city __________ (must / should) plant more trees. It is a good idea, not a law.",
+    answers: [["should"]] }
 ];
 
 const norm = s => (s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:—–-]/g, "").replace(/\s+/g, " ").trim();

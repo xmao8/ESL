@@ -228,6 +228,13 @@ const storyParas = [
     "\u201cThe library __________ (stay) open later in the evening,\u201d Ana says. \u201cAnd the town __________ (plant) more trees on Main Street.\u201d",
     "The mayor smiles. \u201cYou are right,\u201d he says. \u201cWe __________ (listen) to our neighbors.\u201d",
     "Ana is happy. \u201cWe __________ (work) together,\u201d she says. \u201cAnd we __________ (speak) at every meeting.\u201d"
+  ],
+  [
+    "Last year, Ana wrote a letter to the city. She said the city __________ (fix) the potholes before the rain, but it did not.",
+    "The school __________ (hire) more teachers before September, but it did not.",
+    "The city __________ (build) a bus stop near her street, but it did not.",
+    "The council __________ (close) the small library. People loved it \u2014 that was a mistake.",
+    "The city __________ (listen) to the neighbors."
   ]
 ];
 const answers = [
@@ -245,7 +252,12 @@ const answers = [
   ["should plant"],
   ["should listen"],
   ["should work"],
-  ["should speak"]
+  ["should speak"],
+  ["should have fixed"],
+  ["should have hired"],
+  ["should have built"],
+  ["should not have closed", "shouldn't have closed"],
+  ["should have listened"]
 ];
 
 const norm = s => (s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:—–-]/g, "").replace(/\s+/g, " ").trim();

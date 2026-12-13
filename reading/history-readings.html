@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="History Readings: free ESL reading list on ESLnote.">
+  <title>History Readings – Reading – Learn English Together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Base styles */
+    * {
+      box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      overflow-x: hidden; /* Prevent horizontal scroll issues */
+    }
+    main {
+      flex: 1; /* Allows main content to grow and push the footer down */
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #124076;
+      padding: 0.8rem 1rem;
+      width: 100%; /* Ensure nav takes full width */
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between; /* Puts logo on left, links on right by default */
+      align-items: center;
+      max-width: 1100px; /* Max width for desktop nav content */
+      margin: 0 auto; /* Center the nav content */
+      padding: 0;
+    }
+    .nav-container .logo {
+      display: flex;
+      align-items: center;
+    }
+    .nav-container .logo-img {
+      width: 32px;
+      height: 32px;
+      margin-right: 0.5rem;
+    }
+    .nav-container .site-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      color: #ff9800;
+      font-weight: bold;
+      white-space: nowrap; /* Prevent site name from wrapping */
+    }
+    .nav-container .nav-links {
+      display: flex;
+      gap: 1.5rem; /* Larger gap for desktop */
+    }
+    .nav-container .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .nav-container .nav-links a:hover {
+      color: #ffbb33;
+      text-decoration: underline;
+    }
+
+    /* Hamburger menu button styles (hidden by default) */
+    .menu-toggle {
+      display: none; /* Hidden on desktop and tablet */
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1000; /* Ensure it's above the menu when active */
+    }
+    .menu-toggle .bar {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* PAGE TITLE */
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 2rem auto 1rem;
+      color: #2c3e50;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    /* READING LINKS */
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 1rem;
+      display: block;
+    }
+    .label-link {
+      display: block;
+      margin: 1rem 0;
+      padding: 1rem;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: #2c3e50;
+      font-size: 1.1rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .label-link:hover {
+      background-color: #eef6fb;
+      transform: translateY(-2px);
+    }
+
+    /* --- SECTION HEADERS (match practice.html) --- */
+    .practice-section {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      color: #124076;
+      margin: 0 0 1.2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid #ff9800;
+      display: inline-block;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    /* BACK BUTTONS */
+    .buttons {
+      text-align: center;
+      margin: 2rem auto;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+    .buttons a {
+      text-decoration: none;
+      margin: 0 0.5rem;
+      background-color: #3498db;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+      display: inline-block;
+    }
+    .buttons a:hover {
+      background-color: #2980b9;
+    }
+
+    /* --- Tablet Layout (min-width: 601px and max-width: 900px) --- */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .nav-container {
+        flex-direction: row; /* Keep logo and links in a row */
+        justify-content: space-between; /* Space between logo and links */
+        align-items: center;
+        padding: 0.8rem 1rem;
+      }
+      .nav-container .logo {
+        margin-bottom: 0; /* No margin below logo */
+      }
+      .nav-container .nav-links {
+        flex-wrap: wrap; /* Allow links to wrap */
+        justify-content: flex-end; /* Align links to the right */
+        gap: 1rem; /* Adjust gap for tablets */
+      }
+      .nav-container .site-name {
+        font-size: 1.25rem;
+      }
+      .menu-toggle {
+        display: none; /* Hide hamburger on tablets */
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin: 1.8rem auto 0.8rem;
+        padding: 0 1.5rem;
+      }
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .label-link {
+        margin: 0;
+        font-size: 1.05rem;
+        padding: 0.9rem 1.2rem;
+      }
+      .buttons {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* --- Phone Layout (max-width: 600px) --- */
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: row; /* Keep logo and toggle in a row */
+        justify-content: space-between; /* Push logo left, toggle right */
+        padding: 0.6rem 0.8rem;
+      }
+      .nav-container .logo {
+        margin-bottom: 0;
+      }
+      .nav-container .site-name {
+        font-size: 1.2rem;
+      }
+      .nav-container .nav-links {
+        position: fixed; /* Position fixed relative to viewport */
+        top: 56px; /* Adjust based on your nav height */
+        right: 0;
+        background: #124076;
+        flex-direction: column; /* Stack links vertically */
+        width: 100%; /* Full width menu */
+        height: calc(100vh - 56px); /* Full height minus nav bar */
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+        overflow-y: auto;
+        transform: translateX(100%); /* Start off-screen */
+        transition: transform 0.3s ease;
+        z-index: 998; /* Below toggle, above content */
+        align-items: flex-start; /* Align links to the left inside the menu */
+        border-radius: 0 0 0 10px; /* Optional: rounded bottom-left corner */
+      }
+      .nav-container .nav-links.active {
+        transform: translateX(0); /* Slide in */
+      }
+      .nav-container .nav-links a {
+        width: auto; /* Allow links to naturally size */
+        text-align: left; /* Align text to left */
+        padding: 0.5rem 0; /* Add vertical padding */
+      }
+      .menu-toggle {
+        display: flex; /* Show hamburger on phones */
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin: 1.5rem auto 0.5rem;
+        padding: 0 0.8rem;
+      }
+      .links-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .label-link {
+        font-size: 1rem;
+        padding: 0.8rem 1rem;
+      }
+      .buttons {
+        padding: 0 0.8rem;
+      }
+      .buttons a {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        margin: 0 0.3rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+  <header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="ESLnote home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#124076"/><path d="M10 9h11M10 15h11M10 21h7" stroke="#ff9800" stroke-width="2.6" stroke-linecap="round"/></svg><span>ESL<b>note</b></span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/flashcards.html">Flashcards</a>
+      <a href="/conversation.html">Conversations</a>
+      <a href="/grammar.html">Grammar</a>
+      <a href="/reading.html">Reading</a>
+      <a href="/listening.html">Listening</a>
+      <a href="/practice.html">Practices</a>
+    </nav>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#124076" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="/">Home</a><a href="/flashcards.html">Flashcards</a><a href="/conversation.html">Conversations</a><a href="/grammar.html">Grammar</a><a href="/reading.html">Reading</a><a href="/listening.html">Listening</a><a href="/practice.html">Practices</a>
+  </div>
+</header>
+<script>const h=document.getElementById('hamb'),m=document.getElementById('mmenu');if(h&&m){h.addEventListener('click',()=>{const o=m.classList.toggle('open');h.setAttribute('aria-expanded',o);});}</script>
+
+  <h1>History Readings</h1>
+
+  <main>
+<div style="max-width:800px;margin:auto;padding:1rem;">
+    <input
+        type="text"
+        id="search-bar"
+        placeholder="Search reading topics..."
+        style="width:100%;padding:10px;font-size:1.05rem;border-radius:6px;border:1px solid #ccc;margin-bottom:1.2rem;"
+    >
+</div>
+
+    <div class="container">
+
+    <section class="practice-section">
+      <h2 class="section-title">History Readings (48)</h2>
+      <div class="links-grid">
+      <a class="label-link" href="valentines-day.html">
+        Valentine’s Day: A Celebration of Love and Friendship
+      </a>
+      <a class="label-link" href="indus-valley-civilization.html">
+        Indus Valley Civilization
+      </a>
+      <a class="label-link" href="mesopotamia.html">
+        Mesopotamia
+      </a>
+      <a class="label-link" href="ancient-egypt.html">
+        Ancient Egypt
+      </a>
+      <a class="label-link" href="attack-on-pearl-harbor.html">
+        Attack on Pearl Harbor
+      </a>
+      <a class="label-link" href="the-mayflower-and-plymouth.html">
+        The Mayflower and Plymouth Colony
+      </a>
+      <a class="label-link" href="columbus-and-the-discovery-of-north-america.html">
+        Christopher Columbus and the Discovery of North America
+      </a>
+      <a class="label-link" href="martin-luther-king.html">
+        Martin Luther King Jr. — A Leader for Justice and Peace
+      </a>
+      <a class="label-link" href="christmas-history.html">
+        The History and Traditions of Christmas
+      </a>
+      <a class="label-link" href="the-mexican-american-war.html">
+        The Mexican–American War (1846–1848)
+      </a>
+      <a class="label-link" href="a-brief-history-of-california.html">
+        A Brief History of California
+      </a>
+      <a class="label-link" href="the-peaceful-leadership-of-gandhi.html">
+        The Peaceful Leadership of Mahatma Gandhi
+      </a>
+      <a class="label-link" href="the-lost-colony-of-roanoke.html">
+        The Lost Colony of Roanoke
+      </a>
+      <a class="label-link" href="the-mystery-of-the-mary-celeste.html">
+        The Mystery of The Mary Celeste
+      </a>
+      <a class="label-link" href="the-dancing-plague-of-1518.html">
+        The Dancing Plague of 1518
+      </a>
+      <a class="label-link" href="the-lost-city-of-pompeii.html">
+        The Lost City of Pompeii
+      </a>
+      <a class="label-link" href="the-mystery-of-titanic.html">
+        The Unsinkable Ship — The Mystery of the Titanic
+      </a>
+      <a class="label-link" href="the-great-pyramids-of-egypt.html">
+        The Great Pyramids of Egypt — Secrets of the Ancient World
+      </a>
+      <a class="label-link" href="the-mystery-of-stonehenge.html">
+        The Mystery of Stonehenge
+      </a>
+      <a class="label-link" href="the-secrets-of-easter-island.html">
+        The Secrets of Easter Island — The Moai of Rapa Nui
+      </a>
+      <a class="label-link" href="zhang-qian-and-the-silk-road.html">
+        Zhang Qian and the Silk Road
+      </a>
+      <a class="label-link" href="the-invention-of-paper.html">
+        The Invention of Paper
+      </a>
+      <a class="label-link" href="the-zheng-he-voyages.html">
+        Zheng He’s Voyages
+      </a>
+      <a class="label-link" href="the-great-wall-of-china.html">
+        The Great Wall of China
+      </a>
+      <a class="label-link" href="confucius-and-his-teachings.html">
+        Confucius and His Teachings
+      </a>
+      <a class="label-link" href="the-compass-of-ancient-china.html">
+        The Compass of Ancient China
+      </a>
+      <a class="label-link" href="the-terracotta-army.html">
+        The Terracotta Army
+      </a>
+      <a class="label-link" href="the-boston-tea-party.html">
+        The Boston Tea Party
+      </a>
+      <a class="label-link" href="the-wright-brothers-and-the-first-airplane-flight.html">
+        The Wright Brothers and the First Airplane Flight
+      </a>
+      <a class="label-link" href="the-civil-rights-movement.html">
+        The Civil Rights Movement: Fighting for Equality
+      </a>
+      <a class="label-link" href="the-ride-of-paul-revere.html">
+        The Ride of Paul Revere
+      </a>
+      <a class="label-link" href="the-miracle-of-dunkirk.html">
+        The Miracle of Dunkirk
+      </a>
+      <a class="label-link" href="the-women's-suffrage-movement.html">
+        The Women's Suffrage Movement: The Fight for the Vote
+      </a>
+      <a class="label-link" href="the-american-civil-war.html">
+        The American Civil War: A Nation Divided
+      </a>
+      <a class="label-link" href="world-war-two-america's-role-and-impact.html">
+        World War II: America's Role and Impact
+      </a>
+      <a class="label-link" href="the-great-depression.html">
+        The Great Depression: A Time of Hardship
+      </a>
+      <a class="label-link" href="the-american-revolution.html">
+        The American Revolution: A Fight for Independence
+      </a>
+      <a class="label-link" href="the-founding-of-jamestown.html">
+        The Founding of Jamestown: A Difficult Beginning
+      </a>
+      <a class="label-link" href="the-trail-of-tears.html">
+        The Trail of Tears: A Forced Migration
+      </a>
+      <a class="label-link" href="the-california-gold-rush.html">
+        The California Gold Rush
+      </a>
+      <a class="label-link" href="the-transcontinental-railroad.html">
+        The Transcontinental Railroad
+      </a>
+      <a class="label-link" href="the-secret-paths-to-freedom-the underground-railroad.html">
+        The Secret Paths to Freedom: The Underground Railroad
+      </a>
+      <a class="label-link" href="the-unsung-heroes-of-the-hmt-rohna.html">
+        The Unsung Heroes of the HMT Rohna: A Forgotten WWII Tragedy
+      </a>
+      <a class="label-link" href="history-of-california.html">
+        The Golden State: A Brief History of California
+      </a>
+      <a class="label-link" href="history-of-chocolate.html">
+        The History of Chocolate
+      </a>
+      <a class="label-link" href="a-true-story-about-the-declaration-of-independence.html">
+        The Step Towards Freedom: A True Story of the Declaration of Independence
+      </a>
+      <a class="label-link" href="the-story-of-rosa-parks.html">
+        Rosa Parks — The Quiet Courage That Changed America
+      </a>
+      <a class="label-link" href="the-journey-of-lewis-and-clark.html">
+        The Journey of Lewis and Clark: Exploring the Unknown
+      </a>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div class="buttons">
+    <a href="../reading.html">⬅ Back to Reading</a>
+    <a href="../index.html">🏠 Back to Home</a>
+  </div>
+
+<script>
+document.getElementById('search-bar').addEventListener('input', function() {
+    let filter = this.value.toLowerCase().trim();
+    document.querySelectorAll('.practice-section').forEach(function(sec) {
+        let anyVisible = false;
+        let secMatch = sec.querySelector('.section-title').textContent.toLowerCase().includes(filter);
+        sec.querySelectorAll('.label-link').forEach(function(item) {
+            let show = !filter || secMatch || item.textContent.toLowerCase().includes(filter);
+            item.style.display = show ? '' : 'none';
+            if (show) anyVisible = true;
+        });
+        sec.style.display = anyVisible ? '' : 'none';
+    });
+});
+</script>
+
+</body>
+</html>

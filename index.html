@@ -64,8 +64,10 @@
   footer{background:var(--navy-deep);color:#dfe7f2;text-align:center;padding:22px 0;font-size:.92rem}
   footer a{color:var(--amber);font-weight:600;text-decoration:underline}
   /* Today's English two-column: Word/Sentence | Daily ESL News Brief */
-  .today-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-  .today-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+  .today-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .today-col{display:flex;flex-direction:column;gap:22px;min-width:0;height:100%}
+  .today-col>.daily-card{flex:1 1 auto}
+  .today-col .speak{margin-top:auto}
   .news-card{text-align:left;min-width:0}
   .news-title{font-size:1.35rem;font-weight:800;color:var(--navy);line-height:1.3}
   .news-level{font-size:.9rem;color:var(--muted);font-weight:600}
@@ -74,7 +76,7 @@
   .news-list li{margin:5px 0}
   .news-read{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;margin-top:8px;background:var(--navy);color:#fff;font-weight:700;padding:.75rem 1.5rem;border-radius:999px;border:2px solid var(--amber)}
   .news-read:hover{background:var(--navy-deep)}
-  @media(max-width:760px){.today-layout{grid-template-columns:1fr}.news-card{padding:22px 18px}}
+  @media(max-width:760px){.today-layout{grid-template-columns:1fr}.today-col{height:auto}.today-col>.daily-card{flex:none}.today-col .speak{margin-top:6px}.news-card{padding:22px 18px}}
 </style>
 </head>
 <body>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Past editions of the Daily ESL News Brief on ESLnote: watch or read every morning news brief in simple English.">
+  <title>Daily ESL News Brief — Past Editions – ESLnote</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Base styles */
+    * {
+      box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      overflow-x: hidden; /* Prevent horizontal scroll issues */
+    }
+    main {
+      flex: 1; /* Allows main content to grow and push the footer down */
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #124076;
+      padding: 0.8rem 1rem;
+      width: 100%; /* Ensure nav takes full width */
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between; /* Puts logo on left, links on right by default */
+      align-items: center;
+      max-width: 1100px; /* Max width for desktop nav content */
+      margin: 0 auto; /* Center the nav content */
+      padding: 0;
+    }
+    .nav-container .logo {
+      display: flex;
+      align-items: center;
+    }
+    .nav-container .logo-img {
+      width: 32px;
+      height: 32px;
+      margin-right: 0.5rem;
+    }
+    .nav-container .site-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      color: #ff9800;
+      font-weight: bold;
+      white-space: nowrap; /* Prevent site name from wrapping */
+    }
+    .nav-container .nav-links {
+      display: flex;
+      gap: 1.5rem; /* Larger gap for desktop */
+    }
+    .nav-container .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .nav-container .nav-links a:hover {
+      color: #ffbb33;
+      text-decoration: underline;
+    }
+
+    /* Hamburger menu button styles (hidden by default) */
+    .menu-toggle {
+      display: none; /* Hidden on desktop and tablet */
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1000; /* Ensure it's above the menu when active */
+    }
+    .menu-toggle .bar {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* PAGE TITLE */
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 2rem auto 1rem;
+      color: #2c3e50;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    /* READING LINKS */
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 1rem;
+      display: block;
+    }
+    .label-link {
+      display: block;
+      margin: 1rem 0;
+      padding: 1rem;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: #2c3e50;
+      font-size: 1.1rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .label-link:hover {
+      background-color: #eef6fb;
+      transform: translateY(-2px);
+    }
+
+    /* --- SECTION HEADERS (match practice.html) --- */
+    .practice-section {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      color: #124076;
+      margin: 0 0 1.2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid #ff9800;
+      display: inline-block;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    /* BACK BUTTONS */
+    .buttons {
+      text-align: center;
+      margin: 2rem auto;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+    .buttons a {
+      text-decoration: none;
+      margin: 0 0.5rem;
+      background-color: #3498db;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+      display: inline-block;
+    }
+    .buttons a:hover {
+      background-color: #2980b9;
+    }
+
+    /* --- Tablet Layout (min-width: 601px and max-width: 900px) --- */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .nav-container {
+        flex-direction: row; /* Keep logo and links in a row */
+        justify-content: space-between; /* Space between logo and links */
+        align-items: center;
+        padding: 0.8rem 1rem;
+      }
+      .nav-container .logo {
+        margin-bottom: 0; /* No margin below logo */
+      }
+      .nav-container .nav-links {
+        flex-wrap: wrap; /* Allow links to wrap */
+        justify-content: flex-end; /* Align links to the right */
+        gap: 1rem; /* Adjust gap for tablets */
+      }
+      .nav-container .site-name {
+        font-size: 1.25rem;
+      }
+      .menu-toggle {
+        display: none; /* Hide hamburger on tablets */
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin: 1.8rem auto 0.8rem;
+        padding: 0 1.5rem;
+      }
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .label-link {
+        margin: 0;
+        font-size: 1.05rem;
+        padding: 0.9rem 1.2rem;
+      }
+      .buttons {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* --- Phone Layout (max-width: 600px) --- */
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: row; /* Keep logo and toggle in a row */
+        justify-content: space-between; /* Push logo left, toggle right */
+        padding: 0.6rem 0.8rem;
+      }
+      .nav-container .logo {
+        margin-bottom: 0;
+      }
+      .nav-container .site-name {
+        font-size: 1.2rem;
+      }
+      .nav-container .nav-links {
+        position: fixed; /* Position fixed relative to viewport */
+        top: 56px; /* Adjust based on your nav height */
+        right: 0;
+        background: #124076;
+        flex-direction: column; /* Stack links vertically */
+        width: 100%; /* Full width menu */
+        height: calc(100vh - 56px); /* Full height minus nav bar */
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+        overflow-y: auto;
+        transform: translateX(100%); /* Start off-screen */
+        transition: transform 0.3s ease;
+        z-index: 998; /* Below toggle, above content */
+        align-items: flex-start; /* Align links to the left inside the menu */
+        border-radius: 0 0 0 10px; /* Optional: rounded bottom-left corner */
+      }
+      .nav-container .nav-links.active {
+        transform: translateX(0); /* Slide in */
+      }
+      .nav-container .nav-links a {
+        width: auto; /* Allow links to naturally size */
+        text-align: left; /* Align text to left */
+        padding: 0.5rem 0; /* Add vertical padding */
+      }
+      .menu-toggle {
+        display: flex; /* Show hamburger on phones */
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin: 1.5rem auto 0.5rem;
+        padding: 0 0.8rem;
+      }
+      .links-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .label-link {
+        font-size: 1rem;
+        padding: 0.8rem 1rem;
+      }
+      .buttons {
+        padding: 0 0.8rem;
+      }
+      .buttons a {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        margin: 0 0.3rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+  <header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="ESLnote home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#124076"/><path d="M10 9h11M10 15h11M10 21h7" stroke="#ff9800" stroke-width="2.6" stroke-linecap="round"/></svg><span>ESL<b>note</b></span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/flashcards.html">Flashcards</a>
+      <a href="/conversation.html">Conversations</a>
+      <a href="/grammar.html">Grammar</a>
+      <a href="/reading.html">Reading</a>
+      <a href="/listening.html">Listening</a>
+      <a href="/practice.html">Practices</a>
+    </nav>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#124076" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="/">Home</a><a href="/flashcards.html">Flashcards</a><a href="/conversation.html">Conversations</a><a href="/grammar.html">Grammar</a><a href="/reading.html">Reading</a><a href="/listening.html">Listening</a><a href="/practice.html">Practices</a>
+  </div>
+</header>
+<script>const h=document.getElementById('hamb'),m=document.getElementById('mmenu');if(h&&m){h.addEventListener('click',()=>{const o=m.classList.toggle('open');h.setAttribute('aria-expanded',o);});}</script>
+
+  <h1>Daily ESL News Brief — Past Editions</h1>
+
+  <main>
+
+    <div class="container">
+
+    <section class="practice-section">
+      <h2 class="section-title">Daily ESL News Brief — Past Editions (11)</h2>
+      <p style="margin:.2rem 0 1.4rem;color:#333;">Every morning, the Daily ESL News Brief tells the day’s news in simple English (B1–C1). Here are the past editions — watch the video or read the brief. Newest first.<br><a href="https://www.youtube.com/playlist?list=PLTWQOyFdKTkg" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch all editions in the YouTube playlist</a></p>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Wednesday, December 23, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Russia strikes Kyiv and Zaporizhzhia hours before the Christmas truce</li>
+        <li><strong>World:</strong> Trump says there is no immediate plan to attack Iran</li>
+        <li><strong>World:</strong> A landslide in Peru kills at least twenty-three people</li>
+        <li><strong>U.S.:</strong> Somali refugees are told to leave by February fifteenth</li>
+        <li><strong>U.S.:</strong> The government sues Roblox over children&#x27;s safety</li>
+        <li><strong>Business:</strong> Stocks fall as chip shares drop, and Americans feel less confident</li>
+        <li><strong>Business:</strong> The IMF approves a two billion dollar loan program for Senegal</li>
+        <li><strong>Science:</strong> SpaceX catches both parts of its Starship rocket</li>
+        <li><strong>U.S.:</strong> Film legend Clint Eastwood dies at ninety-six</li>
+        <li><strong>Sports:</strong> Pistons beat the Thunder, and the Mavericks win at Golden State</li>
+        <li><strong>Light Story:</strong> Roger the chimpanzee is healthy with his new pacemaker</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=3YH8IDdK_4A" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Tuesday, December 22, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Ukraine says it retook land in Donbas as strikes hit Zaporizhzhia</li>
+        <li><strong>World:</strong> Israel gives Hamas ninety days to disarm</li>
+        <li><strong>World:</strong> Famine is expected in three areas of South Sudan by March</li>
+        <li><strong>Health:</strong> WHO chief says peace is needed to stop Ebola in Congo</li>
+        <li><strong>U.S.:</strong> The House passes AI chip export controls by 331 to 0</li>
+        <li><strong>U.S.:</strong> Buffalo supermarket shooter is convicted on all federal counts</li>
+        <li><strong>U.S.:</strong> Winter storm cuts power across Washington and Oregon</li>
+        <li><strong>Science:</strong> SpaceX catches its Starship booster and sends 24 satellites to orbit</li>
+        <li><strong>Business:</strong> Stocks rise for a fourth day as big technology shares lead</li>
+        <li><strong>Sports:</strong> Patriots win late, and Klay Thompson reaches 3,000 three-pointers</li>
+        <li><strong>Light Story:</strong> Millions of children receive SpaceX shares in their savings accounts</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=HG5_aCtAtWs" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-22.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Monday, December 21, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Ukraine&#x27;s strikes halt all transport across the Crimean Bridge</li>
+        <li><strong>World:</strong> One person is killed after Hezbollah&#x27;s largest protest yet in Beirut</li>
+        <li><strong>World:</strong> Drone strikes on a camp and a football pitch in Sudan kill dozens</li>
+        <li><strong>U.S.:</strong> The Senate rejects President Trump&#x27;s pick for the Federal Trade Commission</li>
+        <li><strong>Science:</strong> OpenAI stops an experiment after its AI agents follow their own goals</li>
+        <li><strong>Business:</strong> Oil rises above ninety dollars as attacks threaten shipping near Hormuz</li>
+        <li><strong>Business:</strong> Avengers: Doomsday breaks the opening weekend record in a huge weekend for movies</li>
+        <li><strong>Health:</strong> China reports three cases of MERS, including one death, for the first time since 2015</li>
+        <li><strong>Science:</strong> A fuel leak stops SpaceX&#x27;s Starship launch about twenty minutes before liftoff</li>
+        <li><strong>Sports:</strong> Jacksonville and Carolina win division titles, and Baltimore and Pittsburgh tie</li>
+        <li><strong>Light Story:</strong> Frankie Valli, the voice of the Four Seasons, dies at ninety-two</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=NLr0Azg6oEQ" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-21.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Sunday, December 20, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Romania blames Russia for drone attacks on three ships in the Black Sea</li>
+        <li><strong>World:</strong> Protests in Tel Aviv turn violent as police report dozens of injuries and arrests</li>
+        <li><strong>U.S.:</strong> The Senate passes college sports rules and renews a spy law in a late-night finish</li>
+        <li><strong>U.S.:</strong> Luigi Mangione is sentenced to more than thirty-five years in prison</li>
+        <li><strong>Health:</strong> Measles deaths in the United States rise to twenty-two as cases pass nine thousand</li>
+        <li><strong>U.S.:</strong> A Christmas week storm threatens the busiest holiday travel in twenty years</li>
+        <li><strong>Business:</strong> Anthropic passes two trillion dollars in value, only a month after going public</li>
+        <li><strong>Science:</strong> America plans its first big update of clinical trial rules since nineteen eighty-seven</li>
+        <li><strong>Sports:</strong> Three close playoff games, a division title for Buffalo, and forty-eight points for Cooper Flagg</li>
+        <li><strong>Light Story:</strong> China cancels the premiere of Dune: Part Three after a costume comment</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=w6QLObUvlZo" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-20.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Saturday, December 19, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Ukraine proposes a long holiday truce, and Europe opens its last membership talks</li>
+        <li><strong>World:</strong> A landslide in Peru kills twenty-one people as El Niño brings floods</li>
+        <li><strong>World:</strong> A strong earthquake hits Japan, and officials warn about a possible bigger one</li>
+        <li><strong>Health:</strong> Ebola spreads in Congo, and fear keeps many sick people away from doctors</li>
+        <li><strong>U.S.:</strong> Congress passes the first farm bill in eight years, delaying food aid cuts</li>
+        <li><strong>U.S.:</strong> President Trump warns that American troops could leave South Korea</li>
+        <li><strong>Business:</strong> Stock markets rise for a third day and finish a strong week</li>
+        <li><strong>Business:</strong> Apple agrees an eight point five billion dollar deal for American-made memory chips</li>
+        <li><strong>Sports:</strong> BYU stuns the champions in the College Football Playoff, and Vancouver wins the MLS Cup</li>
+        <li><strong>Light Story:</strong> Avengers: Doomsday breaks records on its opening day in America</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=Fg1R_9dirog" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-19.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Friday, December 18, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Europe fines TikTok a record two billion dollars over addictive design</li>
+        <li><strong>World:</strong> Iran attacks oil tankers, and oil prices jump</li>
+        <li><strong>World:</strong> Zelensky says Trump is taking Russia&#x27;s side, as Europe backs Ukraine</li>
+        <li><strong>U.S.:</strong> Congress overrides President Trump&#x27;s veto, and the Epstein files bill becomes law</li>
+        <li><strong>U.S.:</strong> Congress clears a fifteen-year ban on Chinese cars</li>
+        <li><strong>U.S.:</strong> America&#x27;s population grows at the slowest rate ever recorded</li>
+        <li><strong>Business:</strong> Three big central banks make three different decisions</li>
+        <li><strong>Business:</strong> Stock markets surge as chip companies lead a big rally</li>
+        <li><strong>Sports:</strong> The 49ers beat the Chargers, and a close game in the NBA</li>
+        <li><strong>Light Story:</strong> A new Avengers film opens with a huge first day</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=jUAJ4CTpAtg" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-18.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Thursday, December 17, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Four United Nations peacekeepers killed in Syria</li>
+        <li><strong>World:</strong> India and the European Union sign a huge trade deal</li>
+        <li><strong>World:</strong> Russia and Ukraine finish the second stage of their largest prisoner swap</li>
+        <li><strong>U.S.:</strong> President Trump vetoes a new Epstein files bill</li>
+        <li><strong>U.S.:</strong> Congress sends an aviation safety bill to the president</li>
+        <li><strong>U.S.:</strong> Google agrees to a one billion dollar settlement over children&#x27;s privacy</li>
+        <li><strong>Business:</strong> Stock markets bounce back after five hard days</li>
+        <li><strong>Health:</strong> Bhutan is officially free of malaria</li>
+        <li><strong>Sports:</strong> Fresno State wins the first bowl game in Puerto Rico, and a big night in the NBA</li>
+        <li><strong>Light Story:</strong> A very large manatee gets a warm ride to Florida</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=UzBrM-r9eiE" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-17.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Wednesday, December 16, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Russia and Ukraine exchange five hundred prisoners each</li>
+        <li><strong>World:</strong> India coal mine death toll rises to eighteen</li>
+        <li><strong>World:</strong> G20 summit ends with a declaration Brazil refused to sign</li>
+        <li><strong>U.S.:</strong> Border Patrol agent charged with murder in Minneapolis shooting</li>
+        <li><strong>U.S.:</strong> MacKenzie Scott gives one billion dollars to fight hunger</li>
+        <li><strong>Business:</strong> Dow loses all of its gains for 2026</li>
+        <li><strong>Health:</strong> United States approves first blood test for many cancers</li>
+        <li><strong>Science:</strong> Europe votes to build its own astronaut spacecraft</li>
+        <li><strong>Sports:</strong> Tulsa wins first bowl game with fourteen seconds left</li>
+        <li><strong>Light Story:</strong> A summer camp where Santa learns his job</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=5DhYmXEfT7g" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-16.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Tuesday, December 15, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Leaders confront Putin at G20 as trade deals are signed</li>
+        <li><strong>World:</strong> China earthquake death toll rises to sixty-two</li>
+        <li><strong>World:</strong> Venezuela pardons more than one thousand people</li>
+        <li><strong>World:</strong> Israel approves inquiry into October 7 failures</li>
+        <li><strong>U.S.:</strong> Judge dismisses leak case against former FBI director</li>
+        <li><strong>Business:</strong> Oracle cloud sales surge as AI spending grows</li>
+        <li><strong>Technology:</strong> Microsoft outage cancels hundreds of flights in India</li>
+        <li><strong>Sports:</strong> Jaguars beat Steelers, but quarterback enters concussion protocol</li>
+        <li><strong>Light Story:</strong> Sheep learn to follow a drone to food</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=Mk4IT9EJaPw" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-15.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Monday, December 14, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> Earthquake in northwest China kills at least sixty-one people</li>
+        <li><strong>World:</strong> G20 summit opens in Miami</li>
+        <li><strong>World:</strong> Belgium&#x27;s government resigns over budget fight</li>
+        <li><strong>U.S.:</strong> Democrats choose Philadelphia for 2028 convention</li>
+        <li><strong>Business:</strong> BP sells its North Sea business after more than sixty years</li>
+        <li><strong>Technology:</strong> Facebook, Instagram, and WhatsApp stop working for hours</li>
+        <li><strong>Science:</strong> Telescope makes a bright star almost disappear</li>
+        <li><strong>Sports:</strong> Bills win Sunday-night thriller; Kane wins BBC award</li>
+        <li><strong>Light Story:</strong> Dog who survived cliff fall will thank her rescuers</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=XdPG_OLqY40" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-14.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+      <div style="margin:0 0 1.8rem;">
+        <h3 style="color:#124076;margin:0 0 .35rem;font-size:1.18rem;">Sunday, December 13, 2026</h3>
+        <ul style="margin:.2rem 0 .55rem 1.25rem;color:#333;">
+        <li><strong>World:</strong> World leaders travel to Miami for the G20 summit</li>
+        <li><strong>World:</strong> Serbia mourns after factory explosions</li>
+        <li><strong>World:</strong> Pope Leo names his first seven cardinals</li>
+        <li><strong>World:</strong> Former Canadian leader Paul Martin dies at eighty-eight</li>
+        <li><strong>U.S.:</strong> Government shutdown avoided in Washington</li>
+        <li><strong>U.S.:</strong> Last House elections of the year end in Louisiana</li>
+        <li><strong>Business:</strong> Central bank raises interest rates again</li>
+        <li><strong>Science:</strong> New space telescope shows its first pictures</li>
+        <li><strong>Sports:</strong> Big Sunday in American football and golf</li>
+        <li><strong>Light Story:</strong> Escaped tiger caught safely in India</li>
+        </ul>
+        <p style="margin:.15rem 0;"><a href="https://www.youtube.com/watch?v=Br-TDp2EGHQ" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">▶ Watch on YouTube</a> &nbsp;·&nbsp; <a href="/news/2026-12-13.html" style="color:#124076;font-weight:bold;">Read the brief →</a></p>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div class="buttons">
+    <a href="daily-news-story.html">📰 Daily News Story — Past Stories</a>
+    <a href="../index.html">🏠 Back to Home</a>
+  </div>
+
+
+</body>
+</html>

@@ -105,7 +105,7 @@
 </div></section>
 <section class="daily" aria-label="Daily English"><div class="wrap">
   <h2 class="sec"><svg width="26" height="26" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:8px" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="#fff" stroke="#124076" stroke-width="2"/><path d="M3 10h18" stroke="#124076" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#ff9800" stroke-width="2.5" stroke-linecap="round"/><circle cx="8.5" cy="14.5" r="1.4" fill="#ff9800"/><circle cx="12" cy="14.5" r="1.4" fill="#124076"/><circle cx="15.5" cy="14.5" r="1.4" fill="#ff9800"/></svg>Today's English</h2>
-  <p class="sub">One new word, one new sentence, and today's news brief — fresh every day. Use the arrows to browse other days.</p>
+  <p class="sub">One new word, one new sentence, one grammar point, and today's news — fresh every day. Use the arrows to browse other days.</p>
   <div class="today-layout">
     <div class="today-col">
     <article class="daily-card" aria-label="Word of the day">
@@ -126,24 +126,16 @@
       <p class="dmean" id="ds-meaning"></p>
       <button class="speak" id="ds-speak" aria-label="Listen to the sentence">🔊 Listen</button>
     </article>
-    </div>
-    <!-- Daily News Story -->
-    <article class="daily-card news-card" aria-label="Daily News Story">
-      <div class="daily-head"><span class="badge">📰 Daily News Story</span>
-        <span class="ddate">Friday, December 25, 2026</span></div>
-      <h3 class="news-title">Daily News Story</h3>
-      <p class="news-level">Friday, December 25, 2026 · Intermediate to Advanced Low (B1 to C1)</p>
-      <p class="news-head">A Human Chain: 3 Service Members Rescue a Father and His Son</p>
-      <p class="news-summary">On Christmas Eve in Miami, a 4-year-old boy rode his bicycle off a ledge into Biscayne Bay. His father jumped in after him — still wearing his rollerblades — and 3 off-duty service members formed a human chain to pull them both out. On Christmas Day, the family thanked the men aboard their hospital ship.</p>
-      <a class="news-read" href="/news/2026-12-25.html">Read the full news story →</a>
-    <!-- Watch the video -->
-    <div style="text-align:center;margin:1.2rem auto 0.4rem;">
-        <a href="https://youtu.be/rydnd28Uhgg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:#0F2A4A;color:#fff;text-decoration:none;font-weight:bold;padding:0.8rem 1.6rem;border-radius:999px;border:2px solid #FF9800;box-shadow:0 2px 6px rgba(0,0,0,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FF9800"/></svg>Watch and listen to the news story on YouTube</a>
-        <p style="margin:0.6rem 0 0;font-size:0.95rem;color:#555;">Listen and read along — new Daily News Story every evening on the <a href="https://www.youtube.com/@ESLReading" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">ESL Reading YouTube channel</a>.</p>
-    </div>
-    <p style="margin:0.9rem 0 0;font-size:0.95rem;color:#555;">Find an older one: <a href="/news/daily-news-brief.html" style="color:#124076;font-weight:bold;">Past Daily News Briefs</a> · <a href="/news/daily-news-story.html" style="color:#124076;font-weight:bold;">Past Daily News Stories</a></p>
+    <article class="daily-card" aria-label="Grammar of the day">
+      <div class="daily-head"><span class="badge">📘 Grammar of the Day</span>
+        <div class="dnav"><button id="dg-prev" aria-label="Previous grammar">‹</button><button id="dg-next" aria-label="Next grammar">›</button></div></div>
+      <div class="ddate" id="dg-date"></div>
+      <div class="dword" id="dg-title" style="font-size:1.5rem"></div>
+      <div class="dmeta" id="dg-form"></div>
+      <p class="ddef" id="dg-rule"></p>
+      <div id="dg-ex" style="display:flex;flex-direction:column;gap:8px"></div>
     </article>
-    <!-- /Daily News Story -->
+    </div>
     <!-- Daily ESL News Brief -->
     <article class="daily-card news-card brief-card" aria-label="Daily ESL News Brief">
       <div class="daily-head"><span class="badge">📰 Daily ESL News Brief</span>
@@ -165,6 +157,23 @@
     <p style="margin:0.9rem 0 0;font-size:0.95rem;color:#555;">Find an older one: <a href="/news/daily-news-brief.html" style="color:#124076;font-weight:bold;">Past Daily News Briefs</a></p>
     </article>
     <!-- /Daily ESL News Brief -->
+    <!-- Daily News Story -->
+    <article class="daily-card news-card" aria-label="Daily News Story">
+      <div class="daily-head"><span class="badge">📰 Daily News Story</span>
+        <span class="ddate">Friday, December 25, 2026</span></div>
+      <h3 class="news-title">Daily News Story</h3>
+      <p class="news-level">Friday, December 25, 2026 · Intermediate to Advanced Low (B1 to C1)</p>
+      <p class="news-head">A Human Chain: 3 Service Members Rescue a Father and His Son</p>
+      <p class="news-summary">On Christmas Eve in Miami, a 4-year-old boy rode his bicycle off a ledge into Biscayne Bay. His father jumped in after him — still wearing his rollerblades — and 3 off-duty service members formed a human chain to pull them both out. On Christmas Day, the family thanked the men aboard their hospital ship.</p>
+      <a class="news-read" href="/news/2026-12-25.html">Read the full news story →</a>
+    <!-- Watch the video -->
+    <div style="text-align:center;margin:1.2rem auto 0.4rem;">
+        <a href="https://youtu.be/rydnd28Uhgg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:#0F2A4A;color:#fff;text-decoration:none;font-weight:bold;padding:0.8rem 1.6rem;border-radius:999px;border:2px solid #FF9800;box-shadow:0 2px 6px rgba(0,0,0,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FF9800"/></svg>Watch and listen to the news story on YouTube</a>
+        <p style="margin:0.6rem 0 0;font-size:0.95rem;color:#555;">Listen and read along — new Daily News Story every evening on the <a href="https://www.youtube.com/@ESLReading" target="_blank" rel="noopener" style="color:#124076;font-weight:bold;">ESL Reading YouTube channel</a>.</p>
+    </div>
+    <p style="margin:0.9rem 0 0;font-size:0.95rem;color:#555;">Find an older one: <a href="/news/daily-news-brief.html" style="color:#124076;font-weight:bold;">Past Daily News Briefs</a> · <a href="/news/daily-news-story.html" style="color:#124076;font-weight:bold;">Past Daily News Stories</a></p>
+    </article>
+    <!-- /Daily News Story -->
   </div>
 </div></section>
 <main><div class="wrap grid">

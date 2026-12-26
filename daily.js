@@ -2195,8 +2195,71 @@ var SENTENCES = [
   {s:"The door you fear to open often leads to the room where you belong.", m:"Motivation: face the fear."},
   {s:"It took him a month to learn the ropes at the warehouse.", m:"Idiom: to learn how to do a job."}
 ];
+/* Grammar of the Day: 60 essential grammar points, same daily rotation as WORDS/SENTENCES. */
+var GRAMMAR = [
+  {t:"Present Simple", f:"base verb · he / she / it + s", r:"Use the present simple for routines, habits, and facts that are always true.", ex:["She works at a hospital.", "The sun rises in the east.", "We don't watch TV in the morning."]},
+  {t:"Present Continuous", f:"am / is / are + verb-ing", r:"Use it for actions happening now, or around now. The action is not finished.", ex:["Look! It is raining.", "I am studying English this month.", "They aren't playing today."]},
+  {t:"Present Simple or Continuous?", f:"usually / every day → simple · now / right now → continuous", r:"Use the simple for things we do regularly. Use the continuous for things happening at this moment.", ex:["He usually walks to work, but today he is taking the bus.", "She speaks Spanish, but right now she is speaking English."]},
+  {t:"Past Simple", f:"verb + -ed · or the irregular form", r:"Use it for finished actions at a finished time in the past: yesterday, last week, in 2010.", ex:["We visited Chicago last year.", "He bought a new car yesterday.", "She didn't come to class on Monday."]},
+  {t:"Past Continuous", f:"was / were + verb-ing", r:"Use it for an action that was in progress at a moment in the past.", ex:["At 8 p.m. last night, we were eating dinner.", "It was raining all morning.", "What were you doing at midnight?"]},
+  {t:"Past Simple + Past Continuous", f:"past continuous + when + past simple", r:"A long action (continuous) is interrupted by a short action (simple). Put when before the short action.", ex:["I was walking home when it started to rain.", "She was cooking when the phone rang."]},
+  {t:"Present Perfect", f:"have / has + past participle", r:"Use it for past actions connected to now: experiences, recent events, and results we can see now.", ex:["I have been to Mexico twice.", "She has just finished her work.", "Have you ever eaten sushi?"]},
+  {t:"Present Perfect or Past Simple?", f:"no finished time → present perfect · finished time → past simple", r:"Say “I have seen it” when the time is not important or not finished. Say “I saw it yesterday” with a finished time word.", ex:["I have lost my keys. (I don't have them now.)", "I lost my keys yesterday, but I found them."]},
+  {t:"for and since", f:"for + a period · since + a starting point", r:"Use for with a length of time (for two years). Use since with the moment it started (since 2022).", ex:["They have lived here for ten years.", "He has worked here since June.", "We haven't seen her since Monday."]},
+  {t:"Present Perfect Continuous", f:"have / has been + verb-ing", r:"Use it for actions that started in the past and are still happening, or have just stopped.", ex:["I have been waiting for 20 minutes.", "She has been studying all day.", "It has been raining since noon."]},
+  {t:"Past Perfect", f:"had + past participle", r:"Use it for the earlier of two past actions — the one that happened first.", ex:["When I arrived, the movie had already started.", "She had never seen snow before that winter."]},
+  {t:"will", f:"will + base verb", r:"Use will for decisions made at this moment, promises, offers, and predictions.", ex:["I'll help you with your bags.", "I promise I won't be late.", "I think it will rain tomorrow."]},
+  {t:"be going to", f:"am / is / are going to + base verb", r:"Use it for plans and intentions, and for predictions we can see coming.", ex:["We are going to travel in July.", "Look at the clouds — it is going to rain.", "She is going to study medicine."]},
+  {t:"will or going to?", f:"decision now → will · plan already made → going to", r:"Deciding at this moment? Use will. Decided before now? Use going to.", ex:["— The phone is ringing. — I'll get it!", "We bought the tickets. We are going to fly on Friday."]},
+  {t:"Present Continuous for Future Plans", f:"am / is / are + verb-ing + future time", r:"Use it for fixed arrangements — plans with a set time, a place, or other people.", ex:["I am meeting Ana at 5 p.m.", "We are flying to Denver on Saturday.", "He is starting his new job next week."]},
+  {t:"Zero Conditional", f:"if + present simple, present simple", r:"Use it for facts and things that are always true.", ex:["If you heat ice, it melts.", "If I drink coffee at night, I can't sleep."]},
+  {t:"First Conditional", f:"if + present simple, will + verb", r:"Use it for a real possibility in the future, and its result.", ex:["If it rains tomorrow, we will stay home.", "If you study hard, you will pass the test."]},
+  {t:"Second Conditional", f:"if + past simple, would + verb", r:"Use it for imaginary situations now or in the future — they are not real. For be, use were for all persons.", ex:["If I had a million dollars, I would travel the world.", "If I were you, I would take the job."]},
+  {t:"can and could", f:"can / could + base verb", r:"Can is for ability now and general permission. Could is for ability in the past, and for polite requests.", ex:["She can speak three languages.", "He could swim when he was five.", "Could you open the window, please?"]},
+  {t:"may and might", f:"may / might + base verb", r:"Use them for possibility — we are not sure. Might is a little less sure than may.", ex:["It may rain later.", "We might go to the beach this weekend.", "He might be at home."]},
+  {t:"must and have to", f:"must / have to + base verb", r:"Both mean obligation. Must often comes from the speaker; have to often comes from a rule or another person.", ex:["You must wear a seatbelt.", "I have to work on Saturday.", "I must call my mother today."]},
+  {t:"mustn't and don't have to", f:"mustn't = not allowed · don't have to = not necessary", r:"Careful — they are very different! Mustn't means “do not do it.” Don't have to means “it is not necessary.”", ex:["You mustn't park here. (It is not allowed.)", "You don't have to come early. (Come at 9 if you like.)"]},
+  {t:"should", f:"should + base verb", r:"Use should for advice and opinions — “I think it is a good idea.”", ex:["You should see a doctor.", "We shouldn't eat so much sugar.", "Should I take the bus or drive?"]},
+  {t:"Passive Voice", f:"be + past participle", r:"Use the passive when the action is more important than who does it, or when we don't know who did it.", ex:["English is spoken in many countries.", "The bridge was built in 1930.", "My car was stolen last night."]},
+  {t:"a / an", f:"a + consonant sound · an + vowel sound", r:"Use a or an for one thing, the first time we talk about it, and for jobs.", ex:["She is a teacher.", "I saw an old man with a dog.", "He wants a cup of coffee."]},
+  {t:"the", f:"the + a specific thing", r:"Use the when we both know which thing: it was talked about before, or there is only one.", ex:["I bought a book. The book is about Mexico.", "The sun is hot today.", "Please close the door."]},
+  {t:"No Article", f:"no a · no the", r:"Do not use the with school subjects, sports, languages, and meals, when we talk about them in general.", ex:["I study math.", "She plays soccer.", "We eat breakfast at seven.", "He speaks Spanish."]},
+  {t:"Countable and Uncountable Nouns", f:"countable: a chair, two chairs · uncountable: water, rice", r:"Countable nouns can have numbers and plurals. Uncountable nouns cannot — use some, a bottle of, or a piece of with them.", ex:["We need three chairs.", "I need some water.", "She bought a loaf of bread."]},
+  {t:"much / many / a lot of", f:"much + uncountable · many + countable · a lot of + both", r:"Use much and many mostly in questions and negative sentences. In positive sentences, a lot of is more natural.", ex:["How much money do you have?", "There aren't many people here.", "We have a lot of time."]},
+  {t:"some and any", f:"some in (+) sentences · any in (?) and (−) sentences", r:"Use some in positive sentences. Use any in questions and negative sentences.", ex:["I have some good news.", "Do you have any brothers or sisters?", "We don't have any milk."]},
+  {t:"a few / a little", f:"a few + countable · a little + uncountable", r:"A few and a little mean “a small number or amount — but enough.” Without a, few and little mean “almost none.”", ex:["I have a few friends in this city.", "We have a little time. Let's talk.", "Few people came. (Almost nobody.)"]},
+  {t:"Comparatives", f:"adjective + -er than · more + adjective", r:"Use comparatives to compare two things. Short adjectives take -er; long adjectives take more.", ex:["Today is colder than yesterday.", "This book is more interesting than that one.", "She drives more carefully than her brother."]},
+  {t:"Superlatives", f:"the + adjective + -est · the most + adjective", r:"Use superlatives to compare three or more things and pick the number one. Always use the.", ex:["He is the tallest student in the class.", "This is the most beautiful place I know.", "It was the best day of my life."]},
+  {t:"as … as", f:"as + adjective + as", r:"Use as … as to say two things are equal. Use not as … as to say one is less.", ex:["She is as tall as her mother.", "This test is not as hard as the last one.", "Run as fast as you can!"]},
+  {t:"too and enough", f:"too + adjective · adjective + enough", r:"Too means “more than we want.” Enough means “as much as we need” — and it goes after the adjective.", ex:["The coffee is too hot.", "He is not old enough to drive.", "We have enough money for the trip."]},
+  {t:"Adverbs of Frequency", f:"always 100% · usually · often · sometimes · rarely · never 0%", r:"Adverbs of frequency go before the main verb, but after the verb be.", ex:["I always drink tea in the morning.", "She is usually on time.", "They rarely eat out."]},
+  {t:"Adverbs of Manner", f:"adjective + -ly", r:"Adverbs of manner say how we do something. They usually go after the verb or after the object.", ex:["She speaks English well. (good → well)", "He drives carefully.", "They worked hard all day. (hard, not hardly)"]},
+  {t:"at / on / in — Time", f:"at + clock time · on + day or date · in + month, year, season", r:"Use at for clock times and night. Use on for days and dates. Use in for months, years, seasons, and parts of the day.", ex:["The class starts at 9 a.m.", "We met on Monday.", "She was born in 1990."]},
+  {t:"at / on / in — Place", f:"at + a point · on + a surface or street · in + a city, country, or room", r:"Use at for a point or an address. Use on for a surface or a street. Use in for an enclosed place, a city, or a country.", ex:["Meet me at the bus stop.", "The keys are on the table.", "He lives in Chicago."]},
+  {t:"Gerunds", f:"verb + -ing as a noun", r:"Use the -ing form as a subject or an object, and after prepositions.", ex:["Swimming is good exercise.", "I enjoy cooking.", "Thank you for helping me."]},
+  {t:"Infinitives", f:"to + base verb", r:"Use to + verb after want, need, hope, and plan — and to show a reason (why).", ex:["I want to learn English.", "She needs to rest.", "He went to the store to buy milk."]},
+  {t:"Gerund or Infinitive?", f:"enjoy / finish / like + -ing · want / hope / decide + to", r:"Some verbs take -ing (enjoy, like, finish). Others take to (want, hope, decide, plan). Learn each verb with its partner.", ex:["I enjoy reading.", "We decided to stay.", "He finished cleaning at six."]},
+  {t:"Relative Clauses", f:"who for people · which for things · that for both", r:"A relative clause tells us which person or thing we mean. It comes right after the noun.", ex:["The woman who lives next door is a nurse.", "I like the song that you sang.", "This is the house which Jack built."]},
+  {t:"Reported Speech", f:"say / tell + one step back in time", r:"When we report words later, the verb usually moves one step back: “I am busy” becomes “He said he was busy.”", ex:["“I am tired.” → She said she was tired.", "“I will call you.” → He told me he would call me."]},
+  {t:"Question Word Order", f:"question word + auxiliary + subject + verb", r:"In questions, the auxiliary verb (do, does, did, is, can…) comes before the subject.", ex:["Where do you live?", "What did she say?", "Can he come tomorrow?"]},
+  {t:"Subject Questions", f:"who / what + verb (no do, does, or did)", r:"When who or what is the subject of the question, do not use do, does, or did. The verb keeps its normal form.", ex:["Who called you? (Not: Who did call you?)", "What happened?", "Who wants coffee?"]},
+  {t:"used to", f:"used to + base verb", r:"Use it for past habits and situations that are different now.", ex:["I used to smoke, but I stopped.", "She used to live in Texas.", "Did you use to play soccer?"]},
+  {t:"There is / There are", f:"there is + singular · there are + plural", r:"Use there is and there are to say that something exists, or is in a place.", ex:["There is a bank near my house.", "There are two parks in our town.", "Is there any coffee left?"]},
+  {t:"my / mine — Possessives", f:"my + noun · mine with no noun", r:"Possessive adjectives (my, your, his…) come before a noun. Possessive pronouns (mine, yours, his…) stand alone.", ex:["This is my bag.", "This bag is mine.", "Is that her car, or theirs?"]},
+  {t:"Reflexive Pronouns", f:"myself · yourself · himself · herself · itself · ourselves · themselves", r:"Use a reflexive pronoun when the subject and the object are the same person.", ex:["He hurt himself.", "I made this cake myself.", "Be careful — help yourselves!"]},
+  {t:"and / but / so / because", f:"join two ideas in one sentence", r:"And adds an idea, but contrasts, so shows a result, and because gives a reason.", ex:["I was tired, so I went to bed.", "She studied hard because the test was difficult.", "It was raining, but we went out."]},
+  {t:"although", f:"although + a full sentence", r:"Although joins two opposite ideas in one sentence. Do not use but in the same sentence.", ex:["Although it was cold, we went swimming.", "She went to work although she was sick. (Not: Although…, but…)"]},
+  {t:"Phrasal Verbs", f:"verb + particle (up, off, on, out…)", r:"The particle changes the verb's meaning. With a pronoun, the pronoun goes in the middle: turn it off.", ex:["Please turn off the lights. / Turn them off.", "I get up at six every day.", "She is looking for her keys."]},
+  {t:"have / get something done", f:"have / get + object + past participle", r:"Use it when another person does a service for you.", ex:["I had my car repaired yesterday.", "She is going to get her hair cut.", "We had the house painted last summer."]},
+  {t:"wish", f:"wish + past simple", r:"Use wish + past simple for things we want to be different now. The situation is real; the wish is imaginary. For be, we often use were.", ex:["I wish I had more time. (I don't.)", "She wishes she lived closer to work.", "I wish it weren't raining."]},
+  {t:"Imperatives", f:"base verb, with no subject", r:"Use the imperative for instructions, directions, and advice. Add please to be polite. The negative is Don't.", ex:["Turn left at the bank.", "Please sit down.", "Don't be late!"]},
+  {t:"so and such", f:"so + adjective · such (a) + adjective + noun", r:"So and such make adjectives stronger. So works with the adjective alone; such needs a noun after it.", ex:["The movie was so good!", "It was such a good movie!", "She is so kind. / She is such a kind person."]},
+  {t:"both / either / neither", f:"both = two together · either = one of two · neither = none of two", r:"Use both for two things together, either for one of two, and neither for zero of the two.", ex:["Both answers are correct.", "You can take either bus.", "Neither student was absent."]},
+  {t:"too much / too many", f:"too much + uncountable · too many + countable", r:"Too much and too many mean “more than is good.” Use much with uncountable nouns, and many with countable nouns.", ex:["I drank too much coffee.", "There are too many cars on this road.", "Don't eat too much sugar."]},
+  {t:"Question Tags", f:"positive sentence + negative tag · negative sentence + positive tag", r:"A question tag checks information, or asks the other person to agree with us.", ex:["You are coming, aren't you?", "She doesn't smoke, does she?", "It is a beautiful day, isn't it?"]}
+];
 (function(){
-  var wOff = 0, sOff = 0;
+  var wOff = 0, sOff = 0, gOff = 0;
   function dayCount(){var base=new Date(2026,0,1);return Math.floor((new Date()-base)/864e5);}
   function idx(off,n){var i=(dayCount()+off)%n;return ((i%n)+n)%n;}
   function fmtDate(off){var d=new Date();d.setDate(d.getDate()+off);
@@ -2214,14 +2277,24 @@ var SENTENCES = [
     document.getElementById('ds-text').textContent='“'+s.s+'”';
     document.getElementById('ds-meaning').textContent=s.m;
     document.getElementById('ds-date').textContent=fmtDate(sOff);
+    var g=GRAMMAR[idx(gOff,GRAMMAR.length)];
+    document.getElementById('dg-title').textContent=g.t;
+    document.getElementById('dg-form').textContent=g.f;
+    document.getElementById('dg-rule').textContent=g.r;
+    document.getElementById('dg-date').textContent=fmtDate(gOff);
+    var gx=document.getElementById('dg-ex');gx.innerHTML='';
+    g.ex.forEach(function(e){var pp=document.createElement('p');pp.className='dex';pp.style.margin='0';pp.textContent=e;gx.appendChild(pp);});
     /* Future days are hidden: the next arrow stops at today. */
     document.getElementById('dw-next').disabled = wOff>=0;
     document.getElementById('ds-next').disabled = sOff>=0;
+    document.getElementById('dg-next').disabled = gOff>=0;
   }
   document.getElementById('dw-prev').addEventListener('click',function(){wOff--;render();});
   document.getElementById('dw-next').addEventListener('click',function(){if(wOff<0){wOff++;render();}});
   document.getElementById('ds-prev').addEventListener('click',function(){sOff--;render();});
   document.getElementById('ds-next').addEventListener('click',function(){if(sOff<0){sOff++;render();}});
+  document.getElementById('dg-prev').addEventListener('click',function(){gOff--;render();});
+  document.getElementById('dg-next').addEventListener('click',function(){if(gOff<0){gOff++;render();}});
   document.getElementById('dw-speak').addEventListener('click',function(){
     var w=WORDS[idx(wOff,WORDS.length)];speak(w.w+'. '+w.def+' '+w.ex);});
   document.getElementById('ds-speak').addEventListener('click',function(){
